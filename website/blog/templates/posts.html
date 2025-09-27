@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+    <title>My Blog</title>
+</head>
+<body>
+
+<h1>All Blog Posts</h1>
+<hr />
+
+{% for post in posts %}
+    <a href="{% url 'detail' post.id %}"><h2>{{ post.title }}</h2></a>
+
+    <p>{{ post.pub_date_pretty }}</p>
+
+    <img src="{{ post.image.url }}" height="200" width="200" />
+    <br />
+
+    <p>{{ post.summary }}...</p>
+    <br /><br />
+{% endfor %}
+
+</body>
+</html>
